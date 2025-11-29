@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Vocabulary Master</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('study')">📖 Học bài</button>
+        <button class="tab-btn" onclick="switchTab('add')">➕ Thêm từ</button>
+        <button class="tab-btn" onclick="switchTab('quiz')">📝 Kiểm tra</button>
+    </div>
+
+    <div id="study" class="section active">
+        <div class="progress-text" id="progressText">Thẻ 1 / 1</div>
+        
+        <div class="card-container" onclick="this.classList.toggle('flip')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h2 class="card-term" id="cardTerm">...</h2>
+                    <p class="card-type" id="cardType">...</p>
+                    <button onclick="speak(event)" class="speak-btn"><i class="fas fa-volume-up"></i></button>
+                </div>
+                <div class="card-back">
+                    <h3 class="card-def" id="cardDef">...</h3>
+                    <p id="cardEx">...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="prevCard()"><i class="fas fa-arrow-left"></i></button>
+            <button onclick="nextCard()"><i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <div id="add" class="section">
+        <h3>Thêm Từ Vựng / Cấu Trúc</h3>
+        <div class="form-group"><input type="text" id="inputTerm" placeholder="Từ vựng (VD: Resilient)"></div>
+        <div class="form-group"><input type="text" id="inputType" placeholder="Loại từ (VD: adj, noun, idiom)"></div>
+        <div class="form-group"><input type="text" id="inputDef" placeholder="Định nghĩa tiếng Việt"></div>
+        <div class="form-group"><textarea id="inputEx" rows="3" placeholder="Ví dụ câu..."></textarea></div>
+        <button class="btn-save" onclick="addFlashcard()">Lưu Thẻ Mới</button>
+    </div>
+
+    <div id="quiz" class="section">
+        <div class="score-board">Điểm: <span id="score">0</span></div>
+        <div class="quiz-container">
+            <div class="question-box">
+                <p style="color:#777">Định nghĩa này là của từ nào?</p>
+                <h2 id="quizQuestion">...</h2>
+            </div>
+            <div class="options-grid" id="quizOptions">
+                </div>
+            <button class="next-quiz-btn" onclick="generateQuiz()">Câu tiếp theo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

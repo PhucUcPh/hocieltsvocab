@@ -1,0 +1,132 @@
+/* CSS CHUNG */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* THANH ĐIỀU HƯỚNG */
+.nav-tabs {
+    display: flex;
+    background: white;
+    padding: 10px;
+    border-radius: 50px;
+    margin: 20px 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.tab-btn {
+    border: none;
+    background: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #777;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.tab-btn.active {
+    background-color: #3498db;
+    color: white;
+    box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+}
+
+/* KHUNG HIỂN THỊ */
+.section { display: none; width: 100%; max-width: 500px; padding: 0 20px; box-sizing: border-box;}
+.section.active { display: flex; flex-direction: column; align-items: center; }
+
+/* PHẦN FLASHCARD */
+.card-container {
+    width: 100%;
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card-container.flip .card-inner { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid #eee;
+}
+
+.card-back { transform: rotateY(180deg); background: #e3f2fd; }
+
+.card-term { font-size: 32px; color: #2c3e50; margin: 0;}
+.card-type { color: #777; font-style: italic; }
+.card-def { color: #d35400; }
+.progress-text { margin-bottom: 10px; color: #777; }
+
+.controls button {
+    background: white; border: 1px solid #ccc; padding: 10px 20px;
+    border-radius: 50px; cursor: pointer; margin: 0 5px;
+}
+.controls button:hover { background: #eee; }
+
+.speak-btn {
+    border: none; background: none; color: #3498db; 
+    font-size: 24px; cursor: pointer; margin-top: 10px;
+}
+
+/* PHẦN THÊM TỪ */
+.form-group { width: 100%; margin-bottom: 15px; }
+input, textarea {
+    width: 100%; padding: 12px; border: 1px solid #ddd;
+    border-radius: 8px; box-sizing: border-box; outline: none;
+}
+.btn-save {
+    background: #27ae60; color: white; border: none; padding: 12px;
+    width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer;
+}
+.btn-save:hover { background: #219150; }
+
+/* PHẦN QUIZ */
+.quiz-container { width: 100%; text-align: center; }
+.question-box {
+    background: white; padding: 20px; border-radius: 10px;
+    margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.option-btn {
+    padding: 15px; border: 2px solid #ddd; background: white;
+    border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.2s;
+}
+.option-btn:hover { border-color: #3498db; background: #f0f8ff; }
+
+.correct { background: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+.wrong { background: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+
+.score-board { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 15px;}
+.next-quiz-btn {
+    margin-top: 20px; padding: 10px 20px; background: #333; 
+    color: white; border: none; border-radius: 5px; cursor: pointer;
+}
